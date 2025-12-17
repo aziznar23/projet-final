@@ -1,0 +1,181 @@
+/* PAGINATION STYLE FOR FRONTOFFICE */
+.front-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3rem 0;
+    padding: 1.5rem;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.front-pagination-container {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.front-pagination-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.front-pagination-link {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    min-width: 45px;
+    text-align: center;
+    background: rgba(255, 94, 0, 0.1);
+    border: 1px solid rgba(255, 94, 0, 0.3);
+    color: #FF5E00;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.front-pagination-link:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 94, 0, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.front-pagination-link:hover:before {
+    left: 100%;
+}
+
+.front-pagination-link:hover {
+    background: rgba(255, 94, 0, 0.2);
+    border-color: #FF5E00;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 94, 0, 0.2);
+}
+
+.front-pagination-link.active {
+    background: linear-gradient(135deg, #FF5E00 0%, #FF8C42 100%);
+    border-color: #FF5E00;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(255, 94, 0, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 10px 25px rgba(255, 94, 0, 0.3); }
+    50% { box-shadow: 0 10px 35px rgba(255, 94, 0, 0.5); }
+    100% { box-shadow: 0 10px 25px rgba(255, 94, 0, 0.3); }
+}
+
+.front-pagination-link.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 94, 0, 0.1);
+    color: rgba(255, 94, 0, 0.3);
+}
+
+.front-pagination-link.disabled:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 94, 0, 0.1);
+    box-shadow: none;
+}
+
+.front-pagination-ellipsis {
+    padding: 0.75rem;
+    color: #FF8C42;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.front-pagination-info {
+    margin-left: 2rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: #A0AEC0;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 94, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.front-pagination-info span {
+    color: #FF5E00;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Style pour la navigation */
+.front-pagination-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.front-pagination-prev,
+.front-pagination-next {
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 94, 0, 0.1);
+    border: 1px solid rgba(255, 94, 0, 0.3);
+    color: #FF5E00;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+}
+
+.front-pagination-prev:hover:not(.disabled),
+.front-pagination-next:hover:not(.disabled) {
+    background: rgba(255, 94, 0, 0.2);
+    border-color: #FF5E00;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 94, 0, 0.2);
+}
+
+.front-pagination-prev.disabled,
+.front-pagination-next.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .front-pagination {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .front-pagination-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .front-pagination-info {
+        margin-left: 0;
+        margin-top: 1rem;
+        text-align: center;
+    }
+    
+    .front-pagination-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+}
